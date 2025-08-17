@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BC to the Rockies: A Travel Journal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" as="style">
+    <link rel="preload" href="https://cdn.tailwindcss.com" as="script">
+    <style>
+        :root {
+            /* Banff-Inspired Color Palette */
+            --turquoise-lake: #40E0D0;
+            --deep-lake-blue: #00CED1;
+            --mountain-teal: #20B2AA;
+            --forest-green: #228B22;
+            --pine-green: #32CD32;
+            --light-forest: #98FB98;
+            --sunset-orange: #FF7F50;
+            --golden-hour: #FFA07A;
+            --alpine-glow: #FFB347;
+            --snow-white: #F8F8FF;
+            --glacier-white: #FFFAF0;
+            --golden-yellow: #FFD700;
+            --aspen-yellow: #FFEB3B;
+            --light-yellow: #FFF59D;
+            --berry-purple: #9370DB;
+            --wildflower-purple: #DDA0DD;
+            --rocky-gray: #708090;
+            --limestone-gray: #B0C4DE;
+            --glacier-blue: #E0F6FF;
+            --ice-blue: #B0E0E6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #2d3748;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1503401633972-33d0c27d0577?q=80&w=2670&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 2.5rem; /* Smaller on mobile */
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 4rem; /* Larger on tablets+ */
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 5rem; /* Even larger on desktop */
+            }
+        }
+
+        /* Floating decorative elements */
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .mountain-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--rocky-gray), var(--limestone-gray));
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .pine-tree {
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(180deg, var(--pine-green), var(--forest-green));
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .star-sparkle {
+            width: 8px;
+            height: 8px;
+            background: var(--golden-yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--golden-yellow);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Enhanced Timeline */
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            padding-left: 3rem;
+            border-left: 4px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                       linear-gradient(45deg, var(--turquoise-lake), var(--mountain-teal)) border-box;
+            border-left: 4px solid transparent;
+        }
+
+        .timeline-item:nth-child(1) { border-left-color: var(--turquoise-lake); }
+        .timeline-item:nth-child(2) { border-left-color: var(--forest-green); }
+        .timeline-item:nth-child(3) { border-left-color: var(--sunset-orange); }
+        .timeline-item:nth-child(4) { border-left-color: var(--berry-purple); }
+
+        .timeline-marker {
+            position: absolute;
+            left: -1rem;
+            top: 0.25rem;
+            width: 2rem;
+            height: 2rem;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(64, 224, 208, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-item:nth-child(1) .timeline-marker { background: var(--turquoise-lake); }
+        .timeline-item:nth-child(2) .timeline-marker { background: var(--forest-green); }
+        .timeline-item:nth-child(3) .timeline-marker { background: var(--sunset-orange); }
+        .timeline-item:nth-child(4) .timeline-marker { background: var(--berry-purple); }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(64, 224, 208, 0.4); }
+            50% { transform: scale(1.1); box-shadow: 0 0 30px rgba(64, 224, 208, 0.8); }
+        }
+
+        /* Enhanced Cards */
+        .day-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,248,255,0.9));
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--turquoise-lake), var(--forest-green), var(--sunset-orange));
+        }
+
+        .day-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(64, 224, 208, 0.2);
+        }
+
+        /* Activity Tags */
+        .activity-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            margin: 0.25rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .activity-tag:hover::before {
+            left: 100%;
+        }
+
+        .tag-driving { background: linear-gradient(45deg, var(--rocky-gray), var(--limestone-gray)); }
+        .tag-waterfall { background: linear-gradient(45deg, var(--turquoise-lake), var(--deep-lake-blue)); }
+        .tag-stargazing { background: linear-gradient(45deg, var(--berry-purple), var(--wildflower-purple)); }
+        .tag-cruise { background: linear-gradient(45deg, var(--mountain-teal), var(--glacier-blue)); }
+        .tag-town { background: linear-gradient(45deg, var(--forest-green), var(--pine-green)); }
+        .tag-sunrise { background: linear-gradient(45deg, var(--golden-yellow), var(--alpine-glow)); }
+        .tag-gondola { background: linear-gradient(45deg, var(--sunset-orange), var(--golden-hour)); }
+        .tag-hiking { background: linear-gradient(45deg, var(--forest-green), var(--light-forest)); }
+        .tag-bridge { background: linear-gradient(45deg, var(--aspen-yellow), var(--light-yellow)); }
+        .tag-wildlife { background: linear-gradient(45deg, var(--berry-purple), var(--forest-green)); }
+
+        /* Gallery Buttons */
+        .gallery-button {
+            background: linear-gradient(45deg, var(--sunset-orange), var(--golden-hour));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .gallery-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .gallery-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 127, 80, 0.4);
+        }
+
+        .gallery-button:hover::before {
+            left: 100%;
+        }
+
+        .gallery-button, .google-maps-btn, .photo-gallery-btn {
+            min-height: 44px; /* Minimum touch target */
+            min-width: 120px;
+        }
+
+        .address-toggle {
+            min-height: 44px;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.75rem; /* More spacing between buttons */
+            }
+            
+            .google-maps-btn, .photo-gallery-btn {
+                width: 100%; /* Full width on mobile */
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        /* Location Info Panel */
+        .location-panel {
+            margin-top: 1rem;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .address-toggle {
+            background: linear-gradient(45deg, var(--turquoise-lake), var(--mountain-teal));
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .address-toggle:hover {
+            background: linear-gradient(45deg, var(--deep-lake-blue), var(--turquoise-lake));
+            transform: scale(1.02);
+        }
+
+        .address-details {
+            background: linear-gradient(135deg, rgba(224, 246, 255, 0.3), rgba(176, 224, 230, 0.2));
+            padding: 1rem;
+            backdrop-filter: blur(5px);
+            border-top: 2px solid var(--glacier-blue);
+        }
+
+        .location-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--turquoise-lake);
+        }
+
+        .address-grid p {
+            margin: 0.5rem 0;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .google-maps-btn, .photo-gallery-btn {
+            background: linear-gradient(45deg, var(--forest-green), var(--pine-green));
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .google-maps-btn:hover, .photo-gallery-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(34, 139, 34, 0.3);
+        }
+
+        /* Weather & Stats Widgets */
+        .stats-widget {
+            background: linear-gradient(135deg, var(--glacier-blue), var(--ice-blue));
+            padding: 1rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            border: 2px solid var(--mountain-teal);
+        }
+
+        .weather-day {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            font-size: 0.875rem;
+        }
+
+        .difficulty-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .difficulty-easy { background: var(--light-forest); color: var(--forest-green); }
+        .difficulty-moderate { background: var(--light-yellow); color: #B8860B; }
+        .difficulty-challenging { background: #FFE4E1; color: #DC143C; }
+
+        /* Weather Comparison Styling */
+        .weather-comparison {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            margin: 0.1rem 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            border-left: 3px solid var(--glacier-blue);
+        }
+
+        .temp-difference {
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .temp-higher { color: #059669; } /* Green for above average */
+        .temp-lower { color: #DC2626; }  /* Red for below average */
+        .temp-same { color: #6B7280; }   /* Gray for same */
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .timeline-item {
+                padding-left: 1.5rem; /* Reduce padding more */
+                margin-bottom: 2rem;
+            }
+            
+            .timeline-marker {
+                left: -0.5rem;
+                width: 1rem;
+                height: 1rem;
+            }
+            
+            .day-card {
+                padding: 1rem; /* Reduce padding on mobile */
+            }
+            
+            .activity-tag {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.5rem;
+                margin: 0.1rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .modal-nav {
+                display: none;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes shimmer {
+            0% { background-position: -468px 0; }
+            100% { background-position: 468px 0; }
+        }
+
+        .loading-shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 400% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* Trip Planners Group Section */
+        .trip-planners-section {
+            background: linear-gradient(135deg, var(--glacier-blue), var(--ice-blue));
+            border: 3px solid var(--mountain-teal);
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem auto;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(64, 224, 208, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trip-planners-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--turquoise-lake), var(--forest-green), var(--sunset-orange));
+        }
+
+        .group-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid var(--turquoise-lake);
+            box-shadow: 0 8px 25px rgba(64, 224, 208, 0.4);
+            margin: 0 auto 1.5rem auto;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .group-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(64, 224, 208, 0.6);
+        }
+
+        .group-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--forest-green), var(--mountain-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .group-subtitle {
+            color: var(--rocky-gray);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .trip-planners-section {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .group-photo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .group-name {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 relative">
+    <!-- Floating Decorative Elements -->
+    <div class="floating-element mountain-icon" style="top: 20%; left: 10%;"></div>
+    <div class="floating-element pine-tree" style="top: 60%; right: 15%; animation-delay: 2s;"></div>
+    <div class="floating-element star-sparkle" style="top: 30%; right: 25%; animation-delay: 1s;"></div>
+    <div class="floating-element mountain-icon" style="bottom: 40%; left: 20%; animation-delay: 3s;"></div>
+    <div class="floating-element pine-tree" style="bottom: 20%; right: 30%; animation-delay: 4s;"></div>
+
+    <!-- Header & Hero Section -->
+    <header id="home" class="hero-bg text-white min-h-screen flex flex-col relative">
+        <nav class="bg-white bg-opacity-10 backdrop-blur-sm p-4 fixed w-full z-20">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-lg md:text-xl font-display tracking-wider">🏔️ The Rockies Journal</h1>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                
+                <!-- Desktop menu -->
+                <a href="#journey" class="hidden md:flex hover:text-yellow-300 transition-colors font-semibold items-center gap-2">
+                    📖 The Journey Log
+                </a>
+            </div>
+            
+            <!-- Mobile menu dropdown -->
+            <div class="md:hidden hidden mt-4 bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-4" id="mobile-menu">
+                <a href="#journey" class="block text-white hover:text-yellow-300 transition-colors font-semibold py-2">
+                    📖 The Journey Log
+                </a>
+            </div>
+        </nav>
+
+        <div class="flex-grow flex items-center justify-center text-center p-4 relative z-10">
+            <div>
+                <h2 class="hero-title font-display font-bold tracking-tight leading-tight mb-4 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+                    The Road Calls
+                </h2>
+                <p class="text-lg md:text-xl text-gray-200 mb-8 font-light">A chronicle of our four-day adventure from August 30th to September 2nd, 2025.</p>
+                
+                <div id="countdown" class="bg-white bg-opacity-10 backdrop-blur-sm p-6 rounded-lg inline-block border border-white border-opacity-20">
+                    <div id="timer" class="flex space-x-4 md:space-x-8 text-center">
+                        <div><span id="days" class="text-4xl md:text-5xl font-bold text-yellow-300">00</span><span class="block text-sm">Days</span></div>
+                        <div><span id="hours" class="text-4xl md:text-5xl font-bold text-blue-300">00</span><span class="block text-sm">Hours</span></div>
+                        <div><span id="minutes" class="text-4xl md:text-5xl font-bold text-green-300">00</span><span class="block text-sm">Minutes</span></div>
+                        <div><span id="seconds" class="text-4xl md:text-5xl font-bold text-orange-300">00</span><span class="block text-sm">Seconds</span></div>
+                    </div>
+                    <div id="trip-status" class="hidden text-3xl font-bold bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trip Planners Group Section -->
+    <section class="py-8 bg-gradient-to-br from-blue-50 to-green-50">
+        <div class="container mx-auto px-6">
+            <div class="trip-planners-section">
+                <img src="pic.png" alt="Your Trip Planners" class="group-photo" 
+                     loading="lazy"
+                     sizes="(max-width: 768px) 100px, 120px">
+                <h3 class="group-name">By Anu Aayush</h3>
+                <p class="group-subtitle">🏔️ 8+ years of experience ⭐⭐⭐⭐⭐</p>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Stats Overview -->
+        <section class="py-10 bg-gradient-to-br from-blue-50 to-green-50">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="stats-widget text-center">
+                        <div class="text-2xl font-bold text-blue-600">1,698 km</div>
+                        <div class="text-sm text-gray-600">Total Distance</div>
+                    </div>
+                    <div class="stats-widget text-center">
+                        <div class="text-2xl font-bold text-green-600">4 Days</div>
+                        <div class="text-sm text-gray-600">Epic Adventure</div>
+                    </div>
+                    <div class="stats-widget text-center">
+                        <div class="text-2xl font-bold text-orange-600">11 Locations</div>
+                        <div class="text-sm text-gray-600">Amazing Places</div>
+                    </div>
+                    <div class="stats-widget text-center">
+                        <div class="text-2xl font-bold text-purple-600">∞ Memories</div>
+                        <div class="text-sm text-gray-600">Unforgettable</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Log Section -->
+        <section id="journey" class="py-20 bg-gray-50 relative">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-display font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent mb-4">The Journey Log</h2>
+                    <div class="flex items-center justify-center gap-4 mb-8">
+                        <div class="h-1 w-20 bg-gradient-to-r from-orange-400 to-yellow-400 rounded"></div>
+                        <div class="w-4 h-4 bg-gradient-to-br from-teal-400 to-blue-500 rounded-full"></div>
+                        <div class="h-1 w-20 bg-gradient-to-r from-green-400 to-teal-400 rounded"></div>
+                    </div>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <!-- Day 1: Aug 30, Sat -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="day-card p-6 shadow-xl">
+                            <h3 class="text-3xl font-display font-bold text-gray-900 mb-2">Day 1: The Long Haul & Starlit Skies ✨</h3>
+                            <p class="text-gray-600 mb-4">An epic day of driving ahead, capped off with natural wonders. We will push through the long miles to be rewarded with the thunder of a powerful waterfall at sunset and a clear, star-filled sky at night.</p>
+                            
+                            <!-- Activity Tags -->
+                            <div class="mb-4">
+                                <span class="activity-tag tag-driving">🚗 Road Trip</span>
+                                <span class="activity-tag tag-waterfall">🏔️ Athabasca Falls</span>
+                                <span class="activity-tag tag-town">🏘️ City Exploration</span>
+                                <span class="activity-tag tag-stargazing">⭐ Stargazing</span>
+                            </div>
+
+                            <ul class="space-y-4 text-gray-700 mb-4">
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-blue-600 min-w-max">6:00 AM - 3:30 PM:</span>
+                                    <span>Drive Surrey to Jasper area (769 km). A direct, scenic drive planned with brief stops.</span>
+                                    <span class="difficulty-badge difficulty-challenging">Challenging</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-green-600 min-w-max">3:30 PM - 4:15 PM:</span>
+                                    <span>Quick stop in Jasper town for a meal and supplies.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-orange-600 min-w-max">4:15 PM - 5:25 PM:</span>
+                                    <span>Athabasca Falls. A 30-min drive followed by planned 40-min visit for sunset photos.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-teal-600 min-w-max">5:25 PM - 7:25 PM:</span>
+                                    <span>2 hours drive around and explore Jasper city for sightseeing and local attractions.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-gray-600 min-w-max">7:25 PM - 8:00 PM:</span>
+                                    <span>Drive to & check-in at <strong>Stay: Hinton Golf Club</strong>, wait for Car 2 to arrive.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-purple-600 min-w-max">8:00 PM - 1:00 AM:</span>
+                                    <span>Pyramid Lake for dusk and Milky Way stargazing with extended viewing time.</span>
+                                    <span class="difficulty-badge difficulty-moderate">Moderate</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-indigo-600 min-w-max">1:00 AM:</span>
+                                    <span>Head back to stay for well-deserved overnight rest.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                            </ul>
+
+                            <!-- Weather Widget -->
+                            <div class="stats-widget">
+                                <h4 class="font-semibold text-gray-800 mb-2">🌤️ Day 1 Weather</h4>
+                                <div class="weather-day">
+                                    <span>Morning:</span> <span>☀️ 18°C Clear</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 20°C</span>
+                                    <span class="temp-difference temp-lower">↓ 2°C cooler</span>
+                                </div>
+                                
+                                <div class="weather-day">
+                                    <span>Evening:</span> <span>🌅 22°C Perfect Sunset</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 18°C</span>
+                                    <span class="temp-difference temp-higher">↑ 4°C warmer</span>
+                                </div>
+                                
+                                <div class="weather-day">
+                                    <span>Night:</span> <span>⭐ 12°C Clear Starry Sky</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 11°C</span>
+                                    <span class="temp-difference temp-higher">↑ 1°C warmer</span>
+                                </div>
+                            </div>
+
+                            <!-- Location Panel -->
+                            <div class="location-panel">
+                                <button class="address-toggle" data-location="athabasca-falls">
+                                    👁️ View Location Details
+                                </button>
+                                <div class="address-details hidden" id="athabasca-details">
+                                    <div class="location-card">
+                                        <h4 class="text-lg font-semibold text-teal-700 mb-3">📍 Day 1 Locations</h4>
+                                        <div class="space-y-3">
+                                            <div>
+                                                <h5 class="font-semibold text-blue-600">🏔️ Athabasca Falls</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Icefields Parkway, Jasper National Park, AB T0E 1E0</p>
+                                                    <p><strong>GPS:</strong> 52.6731° N, 117.8783° W</p>
+                                                    <p><strong>Parking:</strong> 🅿️ Free parking available</p>
+                                                    <p><strong>Best Time:</strong> 🌅 Sunset (6:30-7:30 PM)</p>
+                                                    <p><strong>Duration:</strong> ⏱️ 45 minutes</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-purple-600">⭐ Pyramid Lake</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Pyramid Lake Rd, Jasper, AB T0E 1E0</p>
+                                                    <p><strong>GPS:</strong> 52.9398° N, 118.0767° W</p>
+                                                    <p><strong>Parking:</strong> 🅿️ Free lakeside parking</p>
+                                                    <p><strong>Best Time:</strong> 🌃 After sunset for stars</p>
+                                                    <p><strong>Duration:</strong> ⏱️ 1.5 hours</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-600">🏨 Hinton Golf Club</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> 205 Diamond Ave, Hinton, AB T7V 1Z4</p>
+                                                    <p><strong>Check-in:</strong> 8:00 PM</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="action-buttons">
+                                            <button class="google-maps-btn" onclick="window.open('https://goo.gl/maps/athabasca-falls')">🗺️ Open Route in Maps</button>
+                                            <button class="photo-gallery-btn" onclick="window.open('https://www.google.com/search?q=Banff+Athabasca+Falls+Pyramid+Lake+photos&tbm=isch', '_blank')">📸 View Day 1 Photos</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="gallery-button" onclick="window.open('https://www.google.com/search?q=Banff+Athabasca+Falls+Pyramid+Lake+photos&tbm=isch', '_blank')">📸 View Photo Gallery</button>
+                        </div>
+                    </div>
+
+                    <!-- Day 2: Aug 31, Sun -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="day-card p-6 shadow-xl">
+                            <h3 class="text-3xl font-display font-bold text-gray-900 mb-2">Day 2: Glacial Waters & Mountain Towns 🏔️</h3>
+                            <p class="text-gray-600 mb-4">Today will be defined by the stunning blue of glacial lakes. A morning cruise to a world-famous island followed by a scenic drive south with multiple lake stops to our next base in the charming town of Banff.</p>
+                            
+                            <div class="mb-4">
+                                <span class="activity-tag tag-cruise">🚤 Boat Cruise</span>
+                                <span class="activity-tag tag-driving">🚗 Scenic Drive</span>
+                                <span class="activity-tag tag-town">🏘️ Banff Town</span>
+                            </div>
+
+                            <ul class="space-y-4 text-gray-700 mb-4">
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-blue-600 min-w-max">8:00 AM - 9:15 AM:</span>
+                                    <span>Drive from Hinton to Maligne Lake (81 km).</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-teal-600 min-w-max">9:15 AM - 12:15 PM:</span>
+                                    <span>Extended Maligne Lake Boat Cruise to the iconic Spirit Island with more exploration time.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-green-600 min-w-max">12:15 PM - 4:15 PM:</span>
+                                    <span>Scenic drive to Banff with planned stops: Bow Lake (photo stop), Peyto Lake (photo stop), and lunch break.</span>
+                                    <span class="difficulty-badge difficulty-moderate">Moderate</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-purple-600 min-w-max">5:00 PM - 7:30 PM:</span>
+                                    <span>Extended evening with local stroll and dinner in Banff Downtown to relax after the scenic drive. Early bedtime planned to wake up early for tomorrow's sunrise adventure.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                            </ul>
+
+                            <div class="stats-widget">
+                                <h4 class="font-semibold text-gray-800 mb-2">🌤️ Day 2 Weather</h4>
+                                <div class="weather-day">
+                                    <span>Morning:</span> <span>⛅ 16°C Partly Cloudy</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 18°C</span>
+                                    <span class="temp-difference temp-lower">↓ 2°C cooler</span>
+                                </div>
+                                
+                                <div class="weather-day">
+                                    <span>Afternoon:</span> <span>☀️ 24°C Perfect for Cruise</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 22°C</span>
+                                    <span class="temp-difference temp-higher">↑ 2°C warmer</span>
+                                </div>
+                                
+                                <div class="weather-day">
+                                    <span>Evening:</span> <span>🌤️ 20°C Light Clouds</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 14°C</span>
+                                    <span class="temp-difference temp-higher">↑ 6°C warmer</span>
+                                </div>
+                            </div>
+
+                            <div class="location-panel">
+                                <button class="address-toggle" data-location="maligne-lake">
+                                    👁️ View Location Details
+                                </button>
+                                <div class="address-details hidden" id="maligne-details">
+                                    <div class="location-card">
+                                        <h4 class="text-lg font-semibold text-teal-700 mb-3">📍 Day 2 Locations</h4>
+                                        <div class="space-y-3">
+                                            <div>
+                                                <h5 class="font-semibold text-teal-600">🚤 Maligne Lake</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Maligne Lake Rd, Jasper, AB T0E 1E0</p>
+                                                    <p><strong>GPS:</strong> 52.6720° N, 117.5709° W</p>
+                                                    <p><strong>Cruise:</strong> 🎫 $65/person - Spirit Island Tour</p>
+                                                    <p><strong>Duration:</strong> ⏱️ 2 hours (including cruise)</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-green-600">🏘️ Banff Downtown</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Banff Ave, Banff, AB T1L 1A1</p>
+                                                    <p><strong>Parking:</strong> 🅿️ Paid street parking available</p>
+                                                    <p><strong>Highlights:</strong> 🛍️ Shops, restaurants, mountain views</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-blue-600">🏔️ Bow Lake</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Icefields Parkway, AB</p>
+                                                    <p><strong>GPS:</strong> 51.6736° N, 116.4406° W</p>
+                                                    <p><strong>Duration:</strong> ⏱️ 30-minute photo stop</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-green-600">🏞️ Peyto Lake</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Icefields Parkway, AB</p>
+                                                    <p><strong>GPS:</strong> 51.7417° N, 116.5408° W</p>
+                                                    <p><strong>Duration:</strong> ⏱️ 45-minute photo stop</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-600">🏨 Harvie Heights Playground</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Harvie Heights, AB T0L 1Z0</p>
+                                                    <p><strong>Check-in:</strong> 4:15 PM</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="action-buttons">
+                                            <button class="google-maps-btn" onclick="window.open('https://goo.gl/maps/maligne-lake')">🗺️ Open Route in Maps</button>
+                                            <button class="photo-gallery-btn" onclick="window.open('https://www.google.com/search?q=Banff+Maligne+Lake+Spirit+Island+photos&tbm=isch', '_blank')">📸 View Day 2 Photos</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="gallery-button" onclick="window.open('https://www.google.com/search?q=Banff+Maligne+Lake+Spirit+Island+photos&tbm=isch', '_blank')">📸 View Photo Gallery</button>
+                        </div>
+                    </div>
+
+                    <!-- Day 3: Sep 1, Mon -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="day-card p-6 shadow-xl">
+                            <h3 class="text-3xl font-display font-bold text-gray-900 mb-2">Day 3: Alpine Starts & Panoramic Views 🌅</h3>
+                            <p class="text-gray-600 mb-4">A day of iconic Rockies experiences ahead. We will start in the pre-dawn cold to witness a magical sunrise, walk the shores of a legendary lake, soar to a mountain summit, hike deep into a limestone canyon, and explore historic thermal springs.</p>
+                            
+                            <div class="mb-4">
+                                <span class="activity-tag tag-sunrise">🌅 Sunrise</span>
+                                <span class="activity-tag tag-gondola">🚠 Gondola</span>
+                                <span class="activity-tag tag-hiking">🥾 Hiking</span>
+                                <span class="activity-tag tag-town">🏛️ Historic Site</span>
+                            </div>
+
+                            <ul class="space-y-4 text-gray-700 mb-4">
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-yellow-600 min-w-max">4:00 AM - 6:25 AM:</span>
+                                    <span>Pre-dawn shuttle to Moraine Lake for planned sunrise photos.</span>
+                                    <span class="difficulty-badge difficulty-challenging">Challenging</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-blue-600 min-w-max">6:25 AM - 7:30 AM:</span>
+                                    <span>A short drive and peaceful morning walk planned along the Lake Louise lakeshore.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-orange-600 min-w-max">8:00 AM - 10:15 AM:</span>
+                                    <span>Drive to and ride the Sulphur Mountain Gondola for incredible summit views.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-green-600 min-w-max">10:15 AM - 12:40 PM:</span>
+                                    <span>A planned 2-hour hike through Johnston Canyon to see its famous waterfalls.</span>
+                                    <span class="difficulty-badge difficulty-moderate">Moderate</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-teal-600 min-w-max">1:00 PM - 2:20 PM:</span>
+                                    <span>Visit Cave and Basin National Historic Site to explore Canada's birthplace of national parks.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-purple-600 min-w-max">2:20 PM - 4:20 PM:</span>
+                                    <span>Return to Banff Downtown for lunch and souvenir shopping.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                            </ul>
+
+                            <div class="stats-widget">
+                                <h4 class="font-semibold text-gray-800 mb-2">🌤️ Day 3 Weather</h4>
+                                <div class="weather-day">
+                                    <span>Pre-dawn:</span> <span>🌃 5°C Clear & Cold</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 7°C</span>
+                                    <span class="temp-difference temp-lower">↓ 2°C cooler</span>
+                                </div>
+                                
+                                <div class="weather-day">
+                                    <span>Sunrise:</span> <span>🌅 8°C Perfect Golden Hour</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 9°C</span>
+                                    <span class="temp-difference temp-lower">↓ 1°C cooler</span>
+                                </div>
+                                
+                                <div class="weather-day">
+                                    <span>Afternoon:</span> <span>☀️ 20°C Sunny & Pleasant</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 17°C</span>
+                                    <span class="temp-difference temp-higher">↑ 3°C warmer</span>
+                                </div>
+                            </div>
+
+                            <div class="location-panel">
+                                <button class="address-toggle" data-location="moraine-lake">
+                                    👁️ View Location Details
+                                </button>
+                                <div class="address-details hidden" id="moraine-details">
+                                    <div class="location-card">
+                                        <h4 class="text-lg font-semibold text-teal-700 mb-3">📍 Day 3 Locations</h4>
+                                        <div class="space-y-3">
+                                            <div>
+                                                <h5 class="font-semibold text-yellow-600">🌅 Moraine Lake</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Moraine Lake Rd, Lake Louise, AB T0L 1E0</p>
+                                                    <p><strong>GPS:</strong> 51.3317° N, 116.1856° W</p>
+                                                    <p><strong>Shuttle:</strong> 🚌 Required 4:00-9:00 AM</p>
+                                                    <p><strong>Best Time:</strong> 🌅 Sunrise (6:00-7:00 AM)</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-blue-600">🏔️ Lake Louise</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Lake Louise Dr, Lake Louise, AB T0L 1E0</p>
+                                                    <p><strong>GPS:</strong> 51.4178° N, 116.2132° W</p>
+                                                    <p><strong>Activity:</strong> 🚶‍♀️ Lakeshore walk</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-orange-600">🚠 Sulphur Mountain Gondola</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> 100 Mountain Ave, Banff, AB T1L 1J2</p>
+                                                    <p><strong>Ticket:</strong> 🎫 $42/adult</p>
+                                                    <p><strong>Duration:</strong> ⏱️ 2.5 hours total</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-green-600">🥾 Johnston Canyon</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> Bow Valley Pkwy, Banff, AB T1L 1J3</p>
+                                                    <p><strong>GPS:</strong> 51.2462° N, 115.8387° W</p>
+                                                    <p><strong>Trail:</strong> 🥾 2.7 km to Upper Falls</p>
+                                                    <p><strong>Difficulty:</strong> 🟡 Moderate</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-teal-600">🏛️ Cave and Basin National Historic Site</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> 311 Cave Ave, Banff, AB T1L 1C3</p>
+                                                    <p><strong>GPS:</strong> 51.1665° N, 115.5892° W</p>
+                                                    <p><strong>Ticket:</strong> 🎫 $4.90/adult</p>
+                                                    <p><strong>Duration:</strong> ⏱️ 40 minutes</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="action-buttons">
+                                            <button class="google-maps-btn" onclick="window.open('https://goo.gl/maps/moraine-lake-route')">🗺️ Open Route in Maps</button>
+                                            <button class="photo-gallery-btn" onclick="window.open('https://www.google.com/search?q=Banff+Moraine+Lake+Lake+Louise+Johnston+Canyon+photos&tbm=isch', '_blank')">📸 View Day 3 Photos</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="gallery-button" onclick="window.open('https://www.google.com/search?q=Banff+Moraine+Lake+Lake+Louise+Johnston+Canyon+photos&tbm=isch', '_blank')">📸 View Photo Gallery</button>
+                        </div>
+                    </div>
+
+                    <!-- Day 4: Sep 2, Tue -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="day-card p-6 shadow-xl">
+                            <h3 class="text-3xl font-display font-bold text-gray-900 mb-2">Day 4: Golden Views & The Road Home 🌉</h3>
+                            <p class="text-gray-600 mb-4">A final morning of adventure planned before the long journey home. We will walk among the clouds on Canada's highest suspension bridge and have a memorable encounter with local wildlife before turning the car west.</p>
+                            
+                            <div class="mb-4">
+                                <span class="activity-tag tag-bridge">🌉 Bridge</span>
+                                <span class="activity-tag tag-wildlife">🐺 Wildlife</span>
+                                <span class="activity-tag tag-driving">🚗 Road Trip</span>
+                            </div>
+
+                            <ul class="space-y-4 text-gray-700 mb-4">
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-gray-600 min-w-max">8:00 AM - 8:15 AM:</span>
+                                    <span>Checkout from <strong>Stay: Harvie Heights Playground</strong>.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-blue-600 min-w-max">8:15 AM - 10:05 AM:</span>
+                                    <span>Scenic drive planned from Banff to Golden (139 km).</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-yellow-600 min-w-max">10:05 AM - 10:50 AM:</span>
+                                    <span>Walk and photos planned at the Golden Suspension Bridge.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-green-600 min-w-max">11:00 AM - 12:15 PM:</span>
+                                    <span>A short drive to the Wolf Photo Spot for a planned guided tour.</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-orange-600 min-w-max">12:15 PM - 7:45 PM:</span>
+                                    <span>The final long stretch, driving from Golden back to Surrey (681 km).</span>
+                                    <span class="difficulty-badge difficulty-challenging">Challenging</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="font-semibold text-purple-600 min-w-max">7:45 PM:</span>
+                                    <span>Arrive home, trip complete! 🏠</span>
+                                    <span class="difficulty-badge difficulty-easy">Easy</span>
+                                </li>
+                            </ul>
+
+                            <div class="stats-widget">
+                                <h4 class="font-semibold text-gray-800 mb-2">🌤️ Day 4 Weather</h4>
+                                <div class="weather-day">
+                                    <span>Morning:</span> <span>🌤️ 19°C Partly Cloudy</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 15°C</span>
+                                    <span class="temp-difference temp-higher">↑ 4°C warmer</span>
+                                </div>
+                                
+                                <div class="weather-day">
+                                    <span>Afternoon:</span> <span>☀️ 19°C Sunny Drive</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 16°C</span>
+                                    <span class="temp-difference temp-higher">↑ 3°C warmer</span>
+                                </div>
+                                
+                                <div class="weather-day">
+                                    <span>Evening:</span> <span>🌅 18°C Beautiful Sunset Drive</span>
+                                </div>
+                                <div class="weather-comparison">
+                                    <span class="text-gray-600">Historical avg: 14°C</span>
+                                    <span class="temp-difference temp-higher">↑ 4°C warmer</span>
+                                </div>
+                            </div>
+
+                            <div class="location-panel">
+                                <button class="address-toggle" data-location="golden-bridge">
+                                    👁️ View Location Details
+                                </button>
+                                <div class="address-details hidden" id="golden-details">
+                                    <div class="location-card">
+                                        <h4 class="text-lg font-semibold text-teal-700 mb-3">📍 Day 4 Locations</h4>
+                                        <div class="space-y-3">
+                                            <div>
+                                                <h5 class="font-semibold text-yellow-600">🌉 Golden Suspension Bridge</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> 1405 Trans-Canada Hwy, Golden, BC V0A 1H0</p>
+                                                    <p><strong>GPS:</strong> 51.3009° N, 117.0265° W</p>
+                                                    <p><strong>Ticket:</strong> 🎫 Canada's Highest Suspension Bridge</p>
+                                                    <p><strong>Duration:</strong> ⏱️ 45 minutes</p>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-green-600">🐺 Northern Lights Wolf Centre</h5>
+                                                <div class="address-grid">
+                                                    <p><strong>Address:</strong> 1745 Short Rd, Golden, BC V0A 1H0</p>
+                                                    <p><strong>GPS:</strong> 51.2985° N, 117.0156° W</p>
+                                                    <p><strong>Tour:</strong> 🐺 Guided wolf encounter</p>
+                                                    <p><strong>Duration:</strong> ⏱️ 1 hour 15 minutes</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="action-buttons">
+                                            <button class="google-maps-btn" onclick="window.open('https://goo.gl/maps/golden-bridge')">🗺️ Open Route in Maps</button>
+                                            <button class="photo-gallery-btn" onclick="window.open('https://www.google.com/search?q=Golden+BC+Suspension+Bridge+Wolf+Sanctuary+photos&tbm=isch', '_blank')">📸 View Day 4 Photos</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="gallery-button" onclick="window.open('https://www.google.com/search?q=Golden+BC+Suspension+Bridge+Wolf+Sanctuary+photos&tbm=isch', '_blank')">📸 View Photo Gallery</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Summary Context -->
+                <div class="mt-8 max-w-3xl mx-auto">
+                    <div class="stats-widget">
+                        <h4 class="font-semibold text-gray-800 mb-3 text-center">📈 Weather Context</h4>
+                        <div class="text-sm text-gray-700 space-y-2">
+                            <p><strong>Historical Data:</strong> Based on 30-year averages for Banff/Jasper region (1991-2020).</p>
+                            <p><strong>Seasonal Transition:</strong> Late August typically sees highs of 20-24°C, while early September ranges 15-19°C.</p>
+                            <p><strong>Trip Conditions:</strong> Generally warmer than average with excellent weather for outdoor activities.</p>
+                            <p class="text-xs italic text-gray-500 mt-3">Note: Mountain weather can vary significantly day-to-day. Always check current forecasts before traveling.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trip Summary Stats -->
+                <div class="mt-16 max-w-4xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="stats-widget text-center">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-4">📊 Trip Stats</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>🚗 Total Distance:</span>
+                                    <span class="font-semibold">1,698 km</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>⏱️ Driving Time:</span>
+                                    <span class="font-semibold">18.5 hours</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>📍 Locations Visited:</span>
+                                    <span class="font-semibold">12 places</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>🏔️ Elevation Gained:</span>
+                                    <span class="font-semibold">2,281m</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-widget text-center">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-4">🌟 Highlights</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <span>🌅</span>
+                                    <span>Moraine Lake Sunrise</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span>⭐</span>
+                                    <span>Pyramid Lake Stars</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span>🚤</span>
+                                    <span>Spirit Island Cruise</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span>🚠</span>
+                                    <span>Sulphur Mountain Views</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span>🐺</span>
+                                    <span>Wolf Sanctuary Visit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-10">
+        <div class="container mx-auto text-center">
+            <p class="text-lg italic mb-4">"The mountains are calling and I must go." - John Muir</p>
+            <p class="text-sm text-gray-400">📸 Photo Credits: Anu Aayush, Trip Planners</p>
+            <p class="text-sm text-gray-400">🏔️ Created with ❤️ for our Banff Adventure | August 30 - September 2, 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced Countdown Timer
+        const countdownDate = new Date("Aug 30, 2025 06:00:00").getTime();
+        const timerInterval = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            const tripEndDate = new Date("Sep 2, 2025 19:45:00").getTime();
+            const timerElement = document.getElementById('timer');
+            const statusElement = document.getElementById('trip-status');
+
+            if (distance < 0) {
+                if (now > tripEndDate) {
+                    timerElement.style.display = 'none';
+                    statusElement.textContent = '✅ Trip Complete!';
+                    statusElement.style.display = 'block';
+                    clearInterval(timerInterval);
+                } else {
+                    timerElement.style.display = 'none';
+                    statusElement.textContent = '🚗 Trip in Progress!';
+                    statusElement.style.display = 'block';
+                }
+            } else {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').innerText = days.toString().padStart(2, '0');
+                document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+            }
+        }, 1000);
+
+        // Address toggle functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('address-toggle')) {
+                const locationId = e.target.dataset.location;
+                const details = e.target.nextElementSibling;
+                
+                if (details.classList.contains('hidden')) {
+                    details.classList.remove('hidden');
+                    e.target.innerHTML = '👁️ Hide Details';
+                } else {
+                    details.classList.add('hidden');
+                    e.target.innerHTML = '👁️ View Location Details';
+                }
+            }
+        });
+
+        // Smooth scroll enhancement
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe timeline items for animations
+        document.querySelectorAll('.timeline-item').forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(item);
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
